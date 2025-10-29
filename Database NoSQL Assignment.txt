@@ -1,0 +1,33 @@
+Q-1. Retrieve all employee records
+Ans:{}
+
+Q-2. Find employees who work in the IT department
+Ans:{"Department": "IT"}
+
+Q-3. Find employees who have a salary greater than 70,000
+Ans:{"Salary": {"$gt": 70000}}
+
+Q-4. Find employees who joined after 2018
+Ans:{"Joining Date": {"$gt": new Date("2018-01-01T00:00:00Z")}}
+
+Q-5. Find employees between the ages of 30 and 40
+Ans:{"Age": {"$gte": 30, "$lte": 40}}
+
+Q-6. Increase the salary of all employees in the Finance department by 5%
+Ans:
+Stage1:$match
+{
+  Department: "Finance"
+}
+Stage2:$set
+{
+Salary: {
+    $multiply: ["$Salary", 1.05]
+  }
+}
+
+Q-7. Delete employees who joined before 2010
+Ans:{"Joining Date": {"$lt": ISODate("2010-01-01T00:00:00Z")}}
+
+Q-8. Find the highest-paid employee
+Ans:{"Salary": -1}
